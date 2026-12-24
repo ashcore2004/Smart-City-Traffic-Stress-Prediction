@@ -4,6 +4,55 @@
 
 This project explores how traffic and driving conditions relate to a continuous stress index, then compares machine learning and deep learning approaches for predicting that target. It demonstrates a complete regression workflow, from data exploration to model evaluation and explainability.
 
+## Results
+
+[Open the executed notebook](Smart_city_stress_project_with_DL.ipynb) · [View all eight graphs](graphs/)
+
+The original run used 50,000 rows, including 10,000 held out for testing.
+
+| Model | Test RMSE | Test MAE | Test R² |
+| --- | ---: | ---: | ---: |
+| Tuned XGBoost | 4.878 | 3.905 | 0.910 |
+| Neural network | 4.917 | 3.932 | 0.908 |
+
+Five-fold cross-validation RMSE on the training data was 5.231 for Ridge, 4.887 for XGBoost and 4.925 for LightGBM. Tuning reduced the XGBoost score to 4.885.
+
+The final example reloads both models and predicts a stress index of **70.40** with XGBoost and **71.29** with the neural network for the same foggy traffic scenario.
+
+## Graphs
+
+### Stress distribution
+
+![Stress distribution](graphs/stress-distribution.png)
+
+### Correlation matrix
+
+![Correlation matrix](graphs/correlation-matrix.png)
+
+### Stress by weather
+
+![Stress by weather](graphs/stress-by-weather.png)
+
+### Stress by driver experience
+
+![Stress by driver experience](graphs/stress-by-driver-experience.png)
+
+### ANN training and validation loss
+
+![ANN training and validation loss](graphs/ann-training-and-validation-loss.png)
+
+### Residual distribution
+
+![Residual distribution](graphs/residual-distribution.png)
+
+### Feature importance
+
+![Feature importance](graphs/feature-importance.png)
+
+### SHAP summary
+
+![SHAP summary](graphs/shap-summary.png)
+
 ## Project workflow
 
 1. Inspect data types, missing values, descriptive statistics and feature distributions.
@@ -56,7 +105,7 @@ Cross-validation uses RMSE on the training split. The final evaluation reports R
 4. Run the cells in order. The notebook includes original package-installation cells; if dependencies are already installed, those cells can be skipped.
 5. Review the printed metrics, loss curves, residual analysis and SHAP output.
 
-The saved notebook contains the original code and methodology, without executed outputs. Results have not been independently reproduced here because the CSV is unavailable.
+The executed notebook includes the original outputs. Running it again requires the dataset. Training produces the model files locally.
 
 ## Technologies
 
